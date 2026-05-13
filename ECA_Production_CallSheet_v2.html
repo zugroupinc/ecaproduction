@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECA 41st Annual Fishing Tournament — Zu Group Production Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #142233;
+    --navy-light: #1e3048;
+    --cyan: #00d4c8;
+    --cyan-dim: rgba(0,212,200,0.15);
+    --cyan-glow: rgba(0,212,200,0.4);
+    --amber: #f5a623;
+    --amber-dim: rgba(245,166,35,0.15);
+    --purple: #b48deb;
+    --purple-dim: rgba(180,141,235,0.15);
+    --red: #e84040;
+    --red-dim: rgba(232,64,64,0.15);
+    --white: #f0f4f8;
+    --muted: #6b8299;
+    --card: #162840;
+    --border: rgba(0,212,200,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: linear-gradient(135deg, #0a1520 0%, #142233 60%, #0d2235 100%);
+    border-bottom: 2px solid var(--cyan);
+    padding: 36px 40px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0,212,200,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 8px;
+    opacity: 0.8;
+  }
+  .header-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(32px, 5vw, 56px);
+    letter-spacing: 2px;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .header-title span { color: var(--cyan); }
+  .header-sub {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+  .header-meta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .meta-pill {
+    background: var(--cyan-dim);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--cyan);
+    letter-spacing: 0.5px;
+  }
+
+  /* NAV TABS */
+  .nav-tabs {
+    background: var(--navy-mid);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 0;
+    padding: 0 40px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    padding: 14px 20px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--white); }
+  .tab-btn.active {
+    color: var(--cyan);
+    border-bottom-color: var(--cyan);
+  }
+
+  /* MAIN LAYOUT */
+  .main {
+    padding: 32px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* TAB PANELS */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* SECTION HEADERS */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* DAY HEADER */
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .day-header:first-child { margin-top: 0; }
+  .day-badge {
+    background: var(--cyan);
+    color: var(--navy);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    padding: 6px 16px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .day-badge.amber { background: var(--amber); }
+  .day-badge.red { background: var(--red); }
+  .day-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 1.5px;
+    color: var(--white);
+  }
+  .day-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: auto;
+    font-style: italic;
+  }
+
+  /* TIMELINE BLOCK */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 12px;
+    position: relative;
+    padding-left: 16px;
+    border-left: 2px solid var(--border);
+  }
+
+  .tl-item {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 8px;
+    padding: 14px 18px;
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    gap: 14px;
+    align-items: start;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -22px;
+    top: 18px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--navy-light);
+    border: 2px solid var(--border);
+  }
+  .tl-item:hover { border-color: var(--border); }
+  .tl-item.priority-high { border-left: 3px solid var(--cyan); }
+  .tl-item.priority-high::before { border-color: var(--cyan); background: var(--cyan); }
+  .tl-item.priority-hero { border-left: 3px solid var(--amber); }
+  .tl-item.priority-hero::before { border-color: var(--amber); background: var(--amber); }
+  .tl-item.priority-free { border-left: 3px solid var(--muted); opacity: 0.7; }
+  .tl-item.priority-interview { border-left: 3px solid var(--purple); }
+  .tl-item.priority-interview::before { border-color: var(--purple); background: var(--purple); }
+  .tl-item.priority-alert { border-left: 3px solid var(--red); }
+  .tl-item.priority-alert::before { border-color: var(--red); background: var(--red); }
+
+  .tl-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--cyan);
+    font-weight: 500;
+    padding-top: 2px;
+  }
+  .tl-item.priority-hero .tl-time { color: var(--amber); }
+  .tl-item.priority-free .tl-time { color: var(--muted); }
+  .tl-item.priority-interview .tl-time { color: var(--purple); }
+  .tl-item.priority-alert .tl-time { color: var(--red); }
+
+  .tl-content {}
+  .tl-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .tl-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .tl-desc strong { color: var(--white); font-weight: 500; }
+
+  .tl-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+    align-self: start;
+  }
+  .tag-bts { background: var(--cyan-dim); color: var(--cyan); border: 1px solid var(--border); }
+  .tag-after { background: rgba(245,166,35,0.15); color: var(--amber); border: 1px solid rgba(245,166,35,0.3); }
+  .tag-awards { background: rgba(180,141,235,0.15); color: var(--purple); border: 1px solid rgba(180,141,235,0.3); }
+  .tag-multi { background: rgba(0,212,200,0.08); color: #c4cdd5; border: 1px solid rgba(255,255,255,0.1); }
+  .tag-free { background: rgba(107,130,153,0.15); color: var(--muted); border: 1px solid rgba(107,130,153,0.2); }
+  .tag-audio { background: var(--red-dim); color: var(--red); border: 1px solid rgba(232,64,64,0.3); }
+
+  /* SHOT LIST TABLE */
+  .shot-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 24px;
+  }
+  .shot-table th {
+    background: var(--navy-light);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .shot-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 13px;
+    color: var(--white);
+    vertical-align: top;
+  }
+  .shot-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .shot-table td:first-child {
+    font-family: 'DM Mono', monospace;
+    color: var(--cyan);
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .priority-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+  }
+  .dot-hero { background: var(--amber); }
+  .dot-high { background: var(--cyan); }
+  .dot-med { background: var(--muted); }
+  .note-text { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+  /* DELIVERABLE BREAKDOWN CARDS */
+  .deliverable-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+  .del-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 24px;
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .del-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+  .del-card.after::before { background: var(--amber); }
+  .del-card.bts::before { background: var(--cyan); }
+  .del-card.awards::before { background: var(--purple); }
+  .del-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    color: rgba(255,255,255,0.06);
+    position: absolute;
+    top: 16px;
+    right: 20px;
+  }
+  .del-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .del-card.after .del-tag { color: var(--amber); }
+  .del-card.bts .del-tag { color: var(--cyan); }
+  .del-card.awards .del-tag { color: var(--purple); }
+  .del-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .del-length {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+  .del-purpose {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .del-section-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 8px;
+    margin-top: 12px;
+  }
+  .del-feeds {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .del-feeds li {
+    font-size: 12px;
+    color: var(--white);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.4;
+  }
+  .del-feeds li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  .del-card.after .del-feeds li::before { color: var(--amber); }
+  .del-card.bts .del-feeds li::before { color: var(--cyan); }
+  .del-card.awards .del-feeds li::before { color: var(--purple); }
+
+  /* INTERVIEW CARDS */
+  .interview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .interview-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .interview-card.premier { border-top: 3px solid var(--amber); }
+  .interview-card.centerpiece { border-top: 3px solid var(--cyan); }
+  .interview-card.committee { border-top: 3px solid var(--purple); }
+  .ic-tier {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .ic-tier.premier { color: var(--amber); }
+  .ic-tier.centerpiece { color: var(--cyan); }
+  .ic-tier.committee { color: var(--purple); }
+  .ic-name {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .ic-meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .ic-questions {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ic-questions li {
+    font-size: 12px;
+    color: var(--white);
+    padding: 8px 12px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 6px;
+    border-left: 2px solid var(--border);
+    line-height: 1.4;
+  }
+  .ic-when {
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .ic-when strong { color: var(--cyan); font-style: normal; }
+
+  /* ALERTS / REMINDERS */
+  .alert-box {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .alert-box.warn { background: var(--amber-dim); border: 1px solid rgba(245,166,35,0.3); }
+  .alert-box.danger { background: var(--red-dim); border: 1px solid rgba(232,64,64,0.3); }
+  .alert-box.info { background: var(--cyan-dim); border: 1px solid var(--border); }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert-text { font-size: 13px; line-height: 1.5; }
+  .alert-text strong { display: block; margin-bottom: 3px; font-size: 12px; letter-spacing: 0.5px; }
+  .alert-box.warn .alert-text strong { color: var(--amber); }
+  .alert-box.danger .alert-text strong { color: var(--red); }
+  .alert-box.info .alert-text strong { color: var(--cyan); }
+
+  /* CHECKLIST */
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--card);
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.04);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .check-item:hover { border-color: var(--border); }
+  .check-item.done { opacity: 0.5; }
+  .check-item.done .check-label { text-decoration: line-through; color: var(--muted); }
+  .check-box {
+    width: 18px; height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+  .check-item.done .check-box {
+    background: var(--cyan);
+    border-color: var(--cyan);
+  }
+  .check-item.done .check-box::after {
+    content: '✓';
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .check-label { font-size: 13px; flex: 1; line-height: 1.4; }
+  .check-cat {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 14px 0;
+    margin-bottom: 16px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 2px;
+  }
+
+  /* TIER ROW LIST FOR SPONSORS */
+  .sponsor-list {
+    background: var(--card);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .sponsor-row {
+    display: grid;
+    grid-template-columns: 28px 1fr 100px 100px;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    align-items: center;
+    font-size: 13px;
+  }
+  .sponsor-row.header {
+    background: var(--navy-light);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+  .sponsor-row:last-child { border-bottom: none; }
+  .priority-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .sp-name { font-weight: 500; }
+  .sp-room {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .sp-tier-badge {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    padding: 2px 8px;
+    border-radius: 3px;
+    letter-spacing: 1px;
+  }
+  .tier-premier { background: var(--amber-dim); color: var(--amber); }
+  .tier-center { background: var(--cyan-dim); color: var(--cyan); }
+  .tier-general { background: rgba(107,130,153,0.15); color: var(--muted); }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .main { padding: 20px 16px; }
+    .site-header { padding: 24px 16px 20px; }
+    .nav-tabs { padding: 0 16px; }
+    .tl-item { grid-template-columns: 80px 1fr; }
+    .tl-tag { display: none; }
+    .sponsor-row { grid-template-columns: 1fr 80px 90px; }
+    .sponsor-row .priority-num { display: none; }
+    .interview-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-eyebrow">Zu Group Production Plan</div>
+  <div class="header-title">ECA <span>41st Annual</span> Fishing Tournament</div>
+  <div class="header-sub">Hawks Cay Resort, Duck Key, FL &nbsp;·&nbsp; May 15–17, 2026 &nbsp;·&nbsp; Lead: Zule Choudhary</div>
+  <div class="header-meta">
+    <span class="meta-pill">Video Only</span>
+    <span class="meta-pill">Solo Shooter</span>
+    <span class="meta-pill">3 Deliverables</span>
+    <span class="meta-pill">~1,200–1,500 Attendees</span>
+    <span class="meta-pill">530 Sat Dinner</span>
+    <span class="meta-pill">23 Boats</span>
+    <span class="meta-pill" id="sync-status" style="color:var(--muted)"></span>
+  </div>
+</header>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" onclick="switchTab(event, 'deliverables')">Deliverables</button>
+  <button class="tab-btn" onclick="switchTab(event, 'schedule')">Full Schedule</button>
+  <button class="tab-btn" onclick="switchTab(event, 'btscallsheet')">BTS Call Sheet</button>
+  <button class="tab-btn" onclick="switchTab(event, 'satcallsheet')">Saturday Call Sheet</button>
+  <button class="tab-btn" onclick="switchTab(event, 'interviews')">Talking Heads</button>
+  <button class="tab-btn" onclick="switchTab(event, 'preflight')">Pre-Flight</button>
+</nav>
+
+<main class="main">
+
+  <!-- ============================================================ DELIVERABLES TAB -->
+  <div class="tab-panel active" id="tab-deliverables">
+    <div class="section-label">Three Videos · What Footage Feeds What</div>
+
+    <div class="alert-box info">
+      <div class="alert-icon">🎬</div>
+      <div class="alert-text"><strong>How To Use This Page</strong>Every moment over the 3 days feeds one or more of these three videos. When you're shooting, know which deliverable you're filming for. Some shots feed multiple videos (group photos, weigh-in, awards) and those are tagged BOTH in the schedule.</div>
+    </div>
+
+    <div class="deliverable-grid">
+
+      <!-- AFTER MOVIE -->
+      <div class="del-card after">
+        <div class="del-num">01</div>
+        <div class="del-tag">After Movie · Up to 2:30</div>
+        <div class="del-title">Full Event Recap</div>
+        <div class="del-length">Delivered within 72 hours</div>
+        <div class="del-purpose">The flagship piece. Cinematic recap of the entire event experience — energy, camaraderie, highlights. Used to promote next year's tournament, attract members, showcase what makes this weekend special.</div>
+
+        <div class="del-section-title">Footage That Feeds This</div>
+        <ul class="del-feeds">
+          <li>Friday Welcome Reception — golden hour, John Williams music, drink sponsor branding in active use</li>
+          <li>Friday Captain's Meeting — wide room shots, transition energy</li>
+          <li>Saturday 5:30 AM marina — pre-dawn atmosphere, headlamps, boats departing (cinematic opener)</li>
+          <li>Saturday 11:30 AM pool / family activities — resort takeover vibe</li>
+          <li>Saturday 2:00 PM marina weigh-in — fish on scale, crowd reactions, celebration</li>
+          <li>Saturday 6:30 PM cocktail reception — Dolphin Deck atmosphere</li>
+          <li>Saturday 7:30 PM dinner — full rooms, both ballrooms, scale</li>
+          <li>Saturday 9:45 PM winner announcements — handshakes, trophies, crowd eruption (closing hero)</li>
+          <li>Aerial drone shots across the resort + marina (weather permitting)</li>
+        </ul>
+      </div>
+
+      <!-- BTS -->
+      <div class="del-card bts">
+        <div class="del-num">02</div>
+        <div class="del-tag">Behind The Scenes · Up to 1:30</div>
+        <div class="del-title">The Curtain Pulled Back</div>
+        <div class="del-length">Delivered within 5 business days</div>
+        <div class="del-purpose">Aesthetic, behind-the-curtain look at the ECA team and committee in action. Setup, planning, the board meeting, the people making it happen. Humanizes leadership. Built for social media and member appreciation.</div>
+
+        <div class="del-section-title">Footage That Feeds This</div>
+        <ul class="del-feeds">
+          <li>Thursday committee meeting — Glen, Rachele, Zach Allen at the table</li>
+          <li>Thursday Mangrove room walkthrough — boxes labeled, charts on walls, organized chaos</li>
+          <li>Friday board meeting on Dolphin Deck — governance candids</li>
+          <li>Friday board meeting group photo at the gazebo</li>
+          <li>Friday 1:00 PM Dolphin C setup — volunteers, build-out, branding going up</li>
+          <li>Friday registration opening — sleeve sponsor branded shirts, check-in flow</li>
+          <li>Talking heads with committee, board, and organizer (Glen, Rachele, Shayna, Tom)</li>
+          <li>Saturday committee at Mangrove — pre-event prep, transitions throughout the day</li>
+          <li>Saturday 10:30 PM committee exhale — the wrap moment after the awards</li>
+        </ul>
+      </div>
+
+      <!-- AWARDS DINNER -->
+      <div class="del-card awards">
+        <div class="del-num">03</div>
+        <div class="del-tag">Awards Dinner Banquet · Up to 1:30</div>
+        <div class="del-title">Saturday Night Showcase</div>
+        <div class="del-length">Delivered within 5 business days</div>
+        <div class="del-purpose">A professional record of the formal evening. Cocktail reception, group photos, presentations, dinner atmosphere, award winners. Built for sponsors, recipients, and broader ECA membership.</div>
+
+        <div class="del-section-title">Footage That Feeds This</div>
+        <ul class="del-feeds">
+          <li>Saturday 6:30 PM cocktail reception — Dolphin Deck arrivals, sponsor backdrop</li>
+          <li>Saturday 6:30 PM group photos at Dolphin C — video coverage during photographer's session</li>
+          <li>Both ballrooms — full tables, ambiance, scale (Overseas primary, Dolphin C overflow)</li>
+          <li>Rachele welcome at 8:00 PM</li>
+          <li>President Shayna's address</li>
+          <li>Glen + Tom Brady running the program</li>
+          <li>Committee introductions with reaction shots</li>
+          <li>Sponsor thank-yous — screen displays + room reactions on premier sponsor tables</li>
+          <li>9:45 PM winner announcements — every category, every walk-up</li>
+          <li>Raffle prize moments</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="alert-box warn">
+      <div class="alert-icon">📸</div>
+      <div class="alert-text"><strong>Group Photos = Bonus Video Content</strong>When the photographers (Carrie Porter + colleague) gather people for group shots, you grab b-roll video at the same time. Perfect timing — everyone's already posed and engaged. This footage drops naturally into both the After Movie and Awards Dinner videos.</div>
+    </div>
+  </div>
+
+  <!-- ============================================================ FULL SCHEDULE TAB -->
+  <div class="tab-panel" id="tab-schedule">
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div> Hero Shot</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--cyan)"></div> High Priority</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div> Talking Head</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--muted)"></div> Free / Supporting</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div> Logistics Alert</div>
+    </div>
+
+    <!-- THURSDAY -->
+    <div class="day-header">
+      <div class="day-badge">THU MAY 15</div>
+      <div class="day-title">Arrival + Committee Coverage</div>
+      <div class="day-note">Arrive 4:00 PM</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item priority-alert">
+        <div class="tl-time">4:00 PM</div>
+        <div class="tl-content">
+          <div class="tl-title">Check In — Logistics First</div>
+          <div class="tl-desc">Request ground-floor room. Drop gear. Stage heavy equipment in Dolphin C or Mangrove. Confirm wristband + incidentals card on file. Communicate ECA parking waiver at front desk.</div>
+        </div>
+        <div class="tl-tag tag-audio">LOGISTICS</div>
+      </div>
+      <div class="tl-item priority-high">
+        <div class="tl-time">4:30 PM</div>
+        <div class="tl-content">
+          <div class="tl-title">Committee Meeting — Dolphin C</div>
+          <div class="tl-desc">Candid wide shots of the room. Glen + Rachele running the meeting. Introduction of Zach Allen (Hawks Cay liaison). <strong>Close-ups of wall charts, labeled boxes, PDFs laid out on tables.</strong> This is your BTS foundation.</div>
+        </div>
+        <div class="tl-tag tag-bts">BTS</div>
+      </div>
+      <div class="tl-item priority-hero">
+        <div class="tl-time">5:30 PM</div>
+        <div class="tl-content">
+          <div class="tl-title">Mangrove Room Walkthrough — HERO BTS SHOT</div>
+          <div class="tl-desc">Narrated walkthrough with Rachele or Tom. <strong>Boxes, labels, Friday vs Saturday organization, design charts.</strong> Volunteers moving equipment. This is a standalone BTS sequence — treat it like a documentary segment.</div>
+        </div>
+        <div class="tl-tag tag-bts">BTS HERO</div>
+      </div>
+      <div class="tl-item priority-free">
+        <div class="tl-time">7:00 PM+</div>
+        <div class="tl-content">
+          <div class="tl-title">Wrap — Review Footage, Prep Friday</div>
+          <div class="tl-desc">Dinner, review seating chart, confirm sponsor table locations. Charge everything.</div>
+        </div>
+        <div class="tl-tag tag-free">OFF</div>
+      </div>
+    </div>
+
+    <!-- FRIDAY -->
+    <div class="day-header">
+      <div class="day-badge amber">FRI MAY 16</div>
+      <div class="day-title">Board Meeting + Setup + Talking Heads + Reception</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item priority-high">
+        <div class="tl-time">9:30 AM</div>
+        <div class="tl-content">
+          <div class="tl-title">Board Meeting — Upper Dolphin Deck Gazebo</div>
+          <div class="tl-desc">Minimal intrusion. Wide establishing shot of the outdoor space first, then quiet candid coverage. <strong>Group photo immediately after — coordinate before anyone scatters.</strong></div>
+        </div>
+        <div class="tl-tag tag-bts">BTS</div>
+      </div>
+      <div class="tl-item priority-interview">
+        <div class="tl-time">11:30 AM</div>
+        <div class="tl-content">
+          <div class="tl-title">⭐ Committee Talking Heads — Post Board Meeting</div>
+          <div class="tl-desc"><strong>Primary window for committee + board interviews.</strong> After the board meeting wraps and group photo is done. People are in business mode, focused, ready to talk about the event. Targets: Rachele, Glen Tupler, Tom Brady, Shayna Baer Weisenfeld. Find a clean background — gazebo area, dock, resort exterior. Natural light. 90 seconds per person max. See Talking Heads tab for questions.</div>
+        </div>
+        <div class="tl-tag tag-bts">INTERVIEWS</div>
+      </div>
+      <div class="tl-item priority-free">
+        <div class="tl-time">12:30 PM</div>
+        <div class="tl-content">
+          <div class="tl-title">Lunch + Reset</div>
+          <div class="tl-desc">Eat, organize footage, prep afternoon gear.</div>
+        </div>
+        <div class="tl-tag tag-free">OFF</div>
+      </div>
+      <div class="tl-item priority-high">
+        <div class="tl-time">1:00 PM</div>
+        <div class="tl-content">
+          <div class="tl-title">Setup Coverage — Dolphin C Registration Build-Out</div>
+          <div class="tl-desc">Volunteers moving boxes, tables being built, branding going up. 15–20 minutes is plenty. The energy of the build, not a full documentary. Great BTS b-roll.</div>
+        </div>
+        <div class="tl-tag tag-bts">BTS</div>
+      </div>
+      <div class="tl-item priority-high">
+        <div class="tl-time">3:00 PM</div>
+        <div class="tl-content">
+          <div class="tl-title">Registration Opens — Dolphin C</div>
+          <div class="tl-desc">Check-in flow, wristbands being distributed, attendees arriving. <strong>Deliberate group shot of 3–4 people in branded shirts with sleeve sponsors visible</strong> — Rachele flagged this specifically. Don't leave to chance.</div>
+        </div>
+        <div class="tl-tag tag-after">AFTER MOVIE</div>
+      </div>
+      <div class="tl-item priority-hero">
+        <div class="tl-time">5:00 PM</div>
+        <div class="tl-content">
+          <div class="tl-title">Welcome Reception — Oasis Cay Lawn</div>
+          <div class="tl-desc">Live music from John Williams, golden hour light, social energy. <strong>Drink sponsor branding on cups, napkins, signage in active use, not staged.</strong> Wide resort shots, crowd atmosphere, drone if conditions allow. This is your After Movie opener material.</div>
+        </div>
+        <div class="tl-tag tag-after">AFTER MOVIE</div>
+      </div>
+      <div class="tl-item priority-interview">
+        <div class="tl-time">5:30 PM</div>
+        <div class="tl-content">
+          <div class="tl-title">⭐ Sponsor Talking Heads — Welcome Reception Window</div>
+          <div class="tl-desc"><strong>Secondary interview window for premier + priority sponsors.</strong> Reception is the best time — drinks in hand, relaxed, not rushed. Pull Kelly Tractor, Ozinga, Dobbs Equipment, Florida Coast, JC Tellerro, Ryan Inc, Central Civil. Confirm with Rachele beforehand who's camera-comfortable. Ask her to flag people to you with a wave so you're not hunting cold.</div>
+        </div>
+        <div class="tl-tag tag-bts">INTERVIEWS</div>
+      </div>
+      <div class="tl-item priority-high">
+        <div class="tl-time">6:00 PM</div>
+        <div class="tl-content">
+          <div class="tl-title">Captain's Meeting — East End, Oasis Lawn</div>
+          <div class="tl-desc">Classroom-style layout. Glen + Rachele review tournament documents at 5:30 first. Capture room setup, captains listening, any reference to Saturday boat departure timing. Good narrative beat for the After Movie story.</div>
+        </div>
+        <div class="tl-tag tag-multi">MULTI</div>
+      </div>
+      <div class="tl-item priority-free">
+        <div class="tl-time">7:30 PM</div>
+        <div class="tl-content">
+          <div class="tl-title">Wrap — Set 5:00 AM Alarm</div>
+          <div class="tl-desc">You're done. Charge batteries, format cards, prep Saturday gear. Early morning is coming.</div>
+        </div>
+        <div class="tl-tag tag-free">WRAP</div>
+      </div>
+    </div>
+
+    <!-- SATURDAY -->
+    <div class="day-header">
+      <div class="day-badge red">SAT MAY 17</div>
+      <div class="day-title">The Big Day — Dawn to Awards</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item priority-hero">
+        <div class="tl-time">5:30 AM</div>
+        <div class="tl-content">
+          <div class="tl-title">Pre-Dawn Marina — Boat Loading — HERO SHOT</div>
+          <div class="tl-desc">Headlamps, coolers loading, engines warming, 23 boats staging. <strong>Elevated shot from dock or structure as boats depart — this is your After Movie cinematic opener.</strong> Lines out at 7:00 AM. Stay until the last boat clears. Drone if FAA + weather permit.</div>
+        </div>
+        <div class="tl-tag tag-after">HERO</div>
+      </div>
+      <div class="tl-item priority-free">
+        <div class="tl-time">7–11 AM</div>
+        <div class="tl-content">
+          <div class="tl-title">Free Block — Breakfast, Gym, Reset</div>
+          <div class="tl-desc">You earned it. Boats are out. Nothing to shoot. Long night ahead — use this time wisely.</div>
+        </div>
+        <div class="tl-tag tag-free">OFF</div>
+      </div>
+      <div class="tl-item priority-high">
+        <div class="tl-time">11:30 AM</div>
+        <div class="tl-content">
+          <div class="tl-title">Family + Pool Coverage — Dolphin Deck Area</div>
+          <div class="tl-desc">ECA has taken over the resort vibe. Kids, families, VIP linen setup, adult pool energy. Wristbands required for pool access. <strong>"It's more than a fishing tournament, it's a family event"</strong> — this narrative lives here. Wrap by 1:15 PM.</div>
+        </div>
+        <div class="tl-tag tag-after">AFTER MOVIE</div>
+      </div>
+      <div class="tl-item priority-free">
+        <div class="tl-time">1:15 PM</div>
+        <div class="tl-content">
+          <div class="tl-title">Lunch + Transit to Marina</div>
+          <div class="tl-desc">Eat, change if needed, load gear. Grab the cart if available — Marina is a distance from the main ballrooms.</div>
+        </div>
+        <div class="tl-tag tag-free">TRANSIT</div>
+      </div>
+      <div class="tl-item priority-hero">
+        <div class="tl-time">2:00 PM</div>
+        <div class="tl-content">
+          <div class="tl-title">Marina Weigh-In Setup — HERO SEQUENCE BEGINS</div>
+          <div class="tl-desc">Tents, kegs, ice cream, popcorn. <strong>Florida Coast Big Orange equipment — get their signage specifically.</strong> Peak weigh-in at ~3:00 PM when boats return. Fish on scales, crowd reactions, celebration. Stay through 4:00 PM. Emotional peak of the After Movie daytime sequence.</div>
+        </div>
+        <div class="tl-tag tag-after">HERO</div>
+      </div>
+      <div class="tl-item priority-interview">
+        <div class="tl-time">2–4 PM</div>
+        <div class="tl-content">
+          <div class="tl-title">⭐ Backup Sponsor Talking Heads — Weigh-In Window</div>
+          <div class="tl-desc">If you didn't capture all sponsors Friday night, this is the secondary window. People are energized, social, celebrating. Approach during lulls in weigh-in action. Confirm targets with Rachele the day before.</div>
+        </div>
+        <div class="tl-tag tag-bts">INTERVIEWS</div>
+      </div>
+      <div class="tl-item priority-alert">
+        <div class="tl-time">2:00 PM</div>
+        <div class="tl-content">
+          <div class="tl-title">⚡ AUDIO: Find Angelo (AV Lead)</div>
+          <div class="tl-desc">Angelo arrives ~2:00 PM to set up with Ops K. <strong>Get direct audio feed confirmed for your main camera before 5:00 PM — not at 8:00 PM.</strong> Confirm mic count + routing. Establish backup audio capture method now.</div>
+        </div>
+        <div class="tl-tag tag-audio">CRITICAL</div>
+      </div>
+      <div class="tl-item priority-high">
+        <div class="tl-time">5:00 PM</div>
+        <div class="tl-content">
+          <div class="tl-title">Reset + Stage Dinner Gear</div>
+          <div class="tl-desc">Back to room. Change. Main camera prepped for Overseas Ballroom lockdown by 8:00 PM. Confirm Angelo audio feed. Review sponsor table numbers for walk-through plan.</div>
+        </div>
+        <div class="tl-tag tag-free">PREP</div>
+      </div>
+      <div class="tl-item priority-high">
+        <div class="tl-time">6:00 PM</div>
+        <div class="tl-content">
+          <div class="tl-title">Cocktail Reception Setup — Dolphin Deck</div>
+          <div class="tl-desc">Be here as guests arrive. Capture sponsor backdrop with Stepping McPeak logos + 7 sponsors. Coordinate with photographers Carrie Porter and colleague — know who covers what to avoid bumping during group photos.</div>
+        </div>
+        <div class="tl-tag tag-multi">MULTI</div>
+      </div>
+      <div class="tl-item priority-high">
+        <div class="tl-time">6:30 PM</div>
+        <div class="tl-content">
+          <div class="tl-title">Group Photos — Dolphin C (Video B-Roll Opportunity)</div>
+          <div class="tl-desc"><strong>Photographers handle stills. You grab video coverage of the same setups — perfect timing, everyone's posed and engaged.</strong> Footage feeds both Awards Dinner video and After Movie. Time-boxed window 6:30–7:30 PM. Then move to Dolphin Deck for cocktail energy.</div>
+        </div>
+        <div class="tl-tag tag-multi">MULTI</div>
+      </div>
+      <div class="tl-item priority-hero">
+        <div class="tl-time">7:30 PM</div>
+        <div class="tl-content">
+          <div class="tl-title">Awards Dinner Begins — Overseas Ballroom PRIMARY</div>
+          <div class="tl-desc">Main camera locked on stage. Roam both rooms. <strong>Visit Dolphin C (overflow, tables 33–46) at least twice</strong> — capture screens showing live program. Show the scale. 530 people across two spaces.</div>
+        </div>
+        <div class="tl-tag tag-awards">AWARDS</div>
+      </div>
+      <div class="tl-item priority-high">
+        <div class="tl-time">8:00 PM</div>
+        <div class="tl-content">
+          <div class="tl-title">Program Begins — Rachele Welcome, Table Buffet Calls</div>
+          <div class="tl-desc">Room energy, full tables, atmosphere. Both rooms during buffet flow.</div>
+        </div>
+        <div class="tl-tag tag-awards">AWARDS</div>
+      </div>
+      <div class="tl-item priority-hero">
+        <div class="tl-time">9:30 PM</div>
+        <div class="tl-content">
+          <div class="tl-title">Awards Program — HERO MOMENT — Glen + Tom Brady</div>
+          <div class="tl-desc">Rachele → Shayna → Glen → Committee introductions. <strong>Get faces as committee names are called.</strong> Then 65 sponsor thank-yous — room + screen when premier sponsors announced. Crowd reactions ready.</div>
+        </div>
+        <div class="tl-tag tag-awards">HERO</div>
+      </div>
+      <div class="tl-item priority-hero">
+        <div class="tl-time">9:45 PM</div>
+        <div class="tl-content">
+          <div class="tl-title">Winner Announcements — THE EMOTIONAL PEAK</div>
+          <div class="tl-desc"><strong>3rd Place Boat → 2nd Place → 1st Place → Female Angler → Jr. Angler → Largest Fish → Biggest Tuna.</strong> Winners walking up, handshakes, crowd erupting. Closing hero shots for the After Movie. Be positioned and ready BEFORE 9:45 — do not be in the other room.</div>
+        </div>
+        <div class="tl-tag tag-multi">HERO</div>
+      </div>
+      <div class="tl-item priority-high">
+        <div class="tl-time">10:30 PM</div>
+        <div class="tl-content">
+          <div class="tl-title">Closing Candids — Committee Exhale</div>
+          <div class="tl-desc">People exiting, committee finally breathing, hugs, wrap energy. BTS closing shot. 10–15 minutes then done.</div>
+        </div>
+        <div class="tl-tag tag-bts">BTS CLOSE</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ BTS CALL SHEET -->
+  <div class="tab-panel" id="tab-btscallsheet">
+    <div class="section-label">BTS Call Sheet — Thursday + Friday Coverage</div>
+
+    <div class="alert-box info">
+      <div class="alert-icon">🎯</div>
+      <div class="alert-text"><strong>The BTS Story Arc</strong>The Mangrove room walkthrough on Thursday + the Friday board meeting + committee interviews + setup b-roll = a 90-second video that humanizes ECA's leadership and shows the work behind the event. This is the deliverable that turns sponsors and members into believers.</div>
+    </div>
+
+    <div class="day-header" style="margin-top:8px">
+      <div class="day-badge">THU MAY 15</div>
+      <div class="day-title">BTS Shots — Arrival Day</div>
+    </div>
+    <table class="shot-table">
+      <thead>
+        <tr><th>TIME</th><th>SHOT</th><th>LOCATION</th><th>NOTES</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>4:30 PM</td>
+          <td><span class="priority-dot dot-high"></span>Committee meeting wide — full room energy</td>
+          <td>Dolphin C</td>
+          <td><div class="note-text">Establishing shot before anyone notices the camera.</div></td>
+        </tr>
+        <tr>
+          <td>4:35 PM</td>
+          <td><span class="priority-dot dot-high"></span>Glen + Rachele leading meeting — candid medium shots</td>
+          <td>Dolphin C</td>
+          <td><div class="note-text">Faces, hands, gestures. The leadership in action.</div></td>
+        </tr>
+        <tr>
+          <td>4:40 PM</td>
+          <td><span class="priority-dot dot-high"></span>Zach Allen intro + venue coordination — over the shoulder</td>
+          <td>Dolphin C</td>
+          <td><div class="note-text">Show the partnership with Hawks Cay. Catch a handshake if possible.</div></td>
+        </tr>
+        <tr>
+          <td>4:50 PM</td>
+          <td><span class="priority-dot dot-high"></span>Wall charts + PDFs on tables — detail close-ups</td>
+          <td>Dolphin C</td>
+          <td><div class="note-text">Shallow depth, capture the organization. The "how it gets made" detail.</div></td>
+        </tr>
+        <tr>
+          <td>5:30 PM</td>
+          <td><span class="priority-dot dot-hero"></span>Mangrove walkthrough — Rachele or Tom narrated</td>
+          <td>Mangrove Room</td>
+          <td><div class="note-text">HERO BTS SHOT. Treat as a documentary interview. Lapel mic on talent.</div></td>
+        </tr>
+        <tr>
+          <td>5:35 PM</td>
+          <td><span class="priority-dot dot-hero"></span>Labeled boxes — Friday vs Saturday organization</td>
+          <td>Mangrove Room</td>
+          <td><div class="note-text">Close detail shots. The labels themselves tell the story.</div></td>
+        </tr>
+        <tr>
+          <td>5:40 PM</td>
+          <td><span class="priority-dot dot-high"></span>Volunteers moving equipment — gimbal follow</td>
+          <td>Mangrove Room</td>
+          <td><div class="note-text">Movement shots that show the scale of materials.</div></td>
+        </tr>
+        <tr>
+          <td>5:50 PM</td>
+          <td><span class="priority-dot dot-high"></span>Design charts on walls — wide + detail</td>
+          <td>Mangrove Room</td>
+          <td><div class="note-text">Hand pointing to chart, then push in to detail.</div></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="day-header">
+      <div class="day-badge amber">FRI MAY 16</div>
+      <div class="day-title">BTS Shots — Setup Day</div>
+    </div>
+    <table class="shot-table">
+      <thead>
+        <tr><th>TIME</th><th>SHOT</th><th>LOCATION</th><th>NOTES</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>9:30 AM</td>
+          <td><span class="priority-dot dot-high"></span>Board meeting wide — outdoor gazebo establish</td>
+          <td>Upper Dolphin Deck</td>
+          <td><div class="note-text">Show the setting first. Resort context.</div></td>
+        </tr>
+        <tr>
+          <td>9:40 AM</td>
+          <td><span class="priority-dot dot-high"></span>Board members in discussion — medium candids</td>
+          <td>Upper Dolphin Deck</td>
+          <td><div class="note-text">Minimal intrusion. Use a longer lens, keep distance.</div></td>
+        </tr>
+        <tr>
+          <td>10:30 AM</td>
+          <td><span class="priority-dot dot-high"></span>Detail shots — agendas, hands, coffee, notes</td>
+          <td>Upper Dolphin Deck</td>
+          <td><div class="note-text">The texture of governance. Soft focus, atmospheric.</div></td>
+        </tr>
+        <tr>
+          <td>11:25 AM</td>
+          <td><span class="priority-dot dot-hero"></span>Board group photo — video coverage of the lineup</td>
+          <td>Gazebo</td>
+          <td><div class="note-text">B-roll of everyone gathering, posing, laughing between takes. Goldmine.</div></td>
+        </tr>
+        <tr>
+          <td>11:30 AM</td>
+          <td><span class="priority-dot dot-hero"></span>⭐ Talking Heads — Rachele, Glen, Tom, Shayna</td>
+          <td>Gazebo / Dock</td>
+          <td><div class="note-text">2 min each max. See Talking Heads tab for questions. Lapel mic.</div></td>
+        </tr>
+        <tr>
+          <td>1:00 PM</td>
+          <td><span class="priority-dot dot-high"></span>Setup begins — Dolphin C build-out wide</td>
+          <td>Dolphin C</td>
+          <td><div class="note-text">Time-lapse-style sequence opportunity if you have a tripod.</div></td>
+        </tr>
+        <tr>
+          <td>1:10 PM</td>
+          <td><span class="priority-dot dot-high"></span>Volunteers carrying boxes from Mangrove → Dolphin C</td>
+          <td>Hallway / Dolphin C</td>
+          <td><div class="note-text">Gimbal follow shot. Movement = energy = BTS gold.</div></td>
+        </tr>
+        <tr>
+          <td>1:20 PM</td>
+          <td><span class="priority-dot dot-high"></span>Tables being set, branding going up — detail</td>
+          <td>Dolphin C</td>
+          <td><div class="note-text">Hands placing signage, ECA logos appearing on surfaces.</div></td>
+        </tr>
+        <tr>
+          <td>3:00 PM</td>
+          <td><span class="priority-dot dot-high"></span>Registration opens — first attendees arriving</td>
+          <td>Dolphin C</td>
+          <td><div class="note-text">Handshakes, smiles, wristbands being put on.</div></td>
+        </tr>
+        <tr>
+          <td>3:15 PM</td>
+          <td><span class="priority-dot dot-hero"></span>Branded shirts group shot — sleeve sponsors visible</td>
+          <td>Dolphin C</td>
+          <td><div class="note-text">Rachele specifically requested. Staged but natural. 3–4 people.</div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============================================================ SATURDAY CALL SHEET -->
+  <div class="tab-panel" id="tab-satcallsheet">
+    <div class="section-label">Saturday May 17 — Shot-by-Shot Call Sheet</div>
+
+    <div class="alert-box info">
+      <div class="alert-icon">📋</div>
+      <div class="alert-text"><strong>4 Non-Negotiable Hero Moments</strong>Pre-dawn boat departures (5:30 AM) · Family/pool coverage (11:30 AM) · Weigh-in peak (3:00 PM) · Winner announcements (9:45 PM). Everything else feeds the story around these four.</div>
+    </div>
+
+    <table class="shot-table">
+      <thead>
+        <tr>
+          <th>TIME</th>
+          <th>SHOT</th>
+          <th>LOCATION</th>
+          <th>NOTES</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>5:30 AM</td>
+          <td><span class="priority-dot dot-hero"></span>Pre-dawn marina atmosphere</td>
+          <td>Marina / Dock</td>
+          <td><div class="note-text">Headlamps, coolers, engines warming. Low light setup ready.</div></td>
+        </tr>
+        <tr>
+          <td>5:45 AM</td>
+          <td><span class="priority-dot dot-hero"></span>Boat staging — close-ups of captains + crew</td>
+          <td>Marina</td>
+          <td><div class="note-text">Faces, hands, tackle. 23 boats total.</div></td>
+        </tr>
+        <tr>
+          <td>6:00–7:00 AM</td>
+          <td><span class="priority-dot dot-hero"></span>Lines out — boats departing, elevated wide shot</td>
+          <td>Dock / Elevated</td>
+          <td><div class="note-text">Scout elevated spot night before. Cinematic After Movie opener.</div></td>
+        </tr>
+        <tr>
+          <td>6:30 AM</td>
+          <td><span class="priority-dot dot-high"></span>Drone aerial of boats heading to open water (if permitted)</td>
+          <td>Marina / Open Water</td>
+          <td><div class="note-text">FAA + weather permitting. Iconic shot if you can get it.</div></td>
+        </tr>
+        <tr>
+          <td>11:30 AM</td>
+          <td><span class="priority-dot dot-high"></span>Family pool scene — wide establishing</td>
+          <td>Dolphin Deck / Pool</td>
+          <td><div class="note-text">ECA wristband required for pool access.</div></td>
+        </tr>
+        <tr>
+          <td>11:40 AM</td>
+          <td><span class="priority-dot dot-high"></span>Kids activities + family candids</td>
+          <td>Pool Area</td>
+          <td><div class="note-text">"More than a tournament" narrative. Keep organic.</div></td>
+        </tr>
+        <tr>
+          <td>12:00 PM</td>
+          <td><span class="priority-dot dot-high"></span>VIP linen setup + adult pool atmosphere</td>
+          <td>Adult Pool / Deck</td>
+          <td><div class="note-text">Resort takeover vibe. Wide + detail shots.</div></td>
+        </tr>
+        <tr>
+          <td>2:00 PM</td>
+          <td><span class="priority-dot dot-high"></span>Marina weigh-in setup — tents, kegs, vendors</td>
+          <td>Hawks Cay Marina</td>
+          <td><div class="note-text">Ice cream, popcorn, Florida Coast Big Orange equipment.</div></td>
+        </tr>
+        <tr>
+          <td>2:00 PM</td>
+          <td><span class="priority-dot dot-hero"></span>Florida Coast Big Orange — equipment + signage</td>
+          <td>Marina</td>
+          <td><div class="note-text">Named sponsor. Deliberate coverage, not background.</div></td>
+        </tr>
+        <tr>
+          <td>3:00 PM</td>
+          <td><span class="priority-dot dot-hero"></span>Fish on the scales — crowd reactions</td>
+          <td>Marina Weigh-In</td>
+          <td><div class="note-text">Peak activity. Tension, celebration, winning moments. Stay close.</div></td>
+        </tr>
+        <tr>
+          <td>3:00 PM</td>
+          <td><span class="priority-dot dot-hero"></span>Winning fish reveal — reaction + celebration</td>
+          <td>Marina</td>
+          <td><div class="note-text">Your After Movie emotional peak for the daytime sequence.</div></td>
+        </tr>
+        <tr>
+          <td>6:00 PM</td>
+          <td><span class="priority-dot dot-high"></span>Sponsor backdrop — Stepping McPeak + 7 sponsors</td>
+          <td>Dolphin C</td>
+          <td><div class="note-text">Coordinate with Carrie Porter — know each other's zones.</div></td>
+        </tr>
+        <tr>
+          <td>6:30 PM</td>
+          <td><span class="priority-dot dot-high"></span>Cocktail reception — crowd mingling + atmosphere</td>
+          <td>Dolphin Deck</td>
+          <td><div class="note-text">Drink coverage, conversations, ambiance.</div></td>
+        </tr>
+        <tr>
+          <td>6:30 PM</td>
+          <td><span class="priority-dot dot-high"></span>Group photos VIDEO b-roll — committee/board lineups</td>
+          <td>Dolphin C</td>
+          <td><div class="note-text">Time-boxed. Grab b-roll while photographers shoot stills.</div></td>
+        </tr>
+        <tr>
+          <td>7:30 PM</td>
+          <td><span class="priority-dot dot-hero"></span>Main camera locked on stage — Overseas Ballroom</td>
+          <td>Overseas Ballroom</td>
+          <td><div class="note-text">Direct audio feed from Angelo. Record continuously 8–10 PM.</div></td>
+        </tr>
+        <tr>
+          <td>7:30 PM</td>
+          <td><span class="priority-dot dot-high"></span>Dolphin C overflow — screens + full room</td>
+          <td>Dolphin C (T33–46)</td>
+          <td><div class="note-text">Visit at least twice. Screen showing live program is key shot.</div></td>
+        </tr>
+        <tr>
+          <td>8:00 PM</td>
+          <td><span class="priority-dot dot-high"></span>Rachele welcome — room atmosphere, both ballrooms</td>
+          <td>Both Rooms</td>
+          <td><div class="note-text">Full tables, energy, scale. Wide shots during buffet flow.</div></td>
+        </tr>
+        <tr>
+          <td>9:30 PM</td>
+          <td><span class="priority-dot dot-hero"></span>Committee introductions — faces as names called</td>
+          <td>Overseas Ballroom</td>
+          <td><div class="note-text">Glen → committee one by one. Reaction shots from tables.</div></td>
+        </tr>
+        <tr>
+          <td>9:30 PM</td>
+          <td><span class="priority-dot dot-high"></span>Sponsor thank-yous — screen + room reactions</td>
+          <td>Overseas Ballroom</td>
+          <td><div class="note-text">65 sponsors read. Premier sponsor table reactions ready.</div></td>
+        </tr>
+        <tr>
+          <td>9:45 PM</td>
+          <td><span class="priority-dot dot-hero"></span>3rd Place Boat announcement + winner walk-up</td>
+          <td>Overseas Ballroom</td>
+          <td><div class="note-text">Be positioned BEFORE 9:45. Do not be in the other room.</div></td>
+        </tr>
+        <tr>
+          <td>9:45 PM</td>
+          <td><span class="priority-dot dot-hero"></span>2nd + 1st Place Boat — crowd eruption</td>
+          <td>Overseas Ballroom</td>
+          <td><div class="note-text">Handshakes, trophies, celebration. After Movie emotional close.</div></td>
+        </tr>
+        <tr>
+          <td>9:45 PM</td>
+          <td><span class="priority-dot dot-hero"></span>Female + Jr. Angler + Largest Fish + Biggest Tuna</td>
+          <td>Overseas Ballroom</td>
+          <td><div class="note-text">Every winner. Every category matters.</div></td>
+        </tr>
+        <tr>
+          <td>10:00 PM</td>
+          <td><span class="priority-dot dot-high"></span>Raffle prize moments</td>
+          <td>Overseas Ballroom</td>
+          <td><div class="note-text">Hawks Cay raffle winner reaction. Quick capture.</div></td>
+        </tr>
+        <tr>
+          <td>10:30 PM</td>
+          <td><span class="priority-dot dot-high"></span>Committee wrap — candid exhale moments</td>
+          <td>Both Rooms / Foyer</td>
+          <td><div class="note-text">Hugs, relief, celebration. BTS closing shot. Then done.</div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============================================================ INTERVIEWS TAB -->
+  <div class="tab-panel" id="tab-interviews">
+    <div class="section-label">Talking Heads — Questions + Targets</div>
+
+    <div class="alert-box info">
+      <div class="alert-icon">🎙️</div>
+      <div class="alert-text"><strong>Primary Window: Friday 11:30 AM — After Board Meeting</strong>This is where the committee + board interviews happen. After the meeting wraps and the group photo is done. Quiet, focused, controlled environment. Find a clean background — gazebo, dock, resort exterior. Natural light. 90 seconds per person max.</div>
+    </div>
+
+    <div class="alert-box info">
+      <div class="alert-icon">🍹</div>
+      <div class="alert-text"><strong>Secondary Window: Friday 5:30 PM — Welcome Reception</strong>This is where the sponsor interviews happen. Drinks in hand, relaxed, social. Have Rachele wave people over to you so you're not hunting cold. Backup window is Saturday 2–4 PM at the marina if anyone's missed.</div>
+    </div>
+
+    <div class="alert-box warn">
+      <div class="alert-icon">⚠️</div>
+      <div class="alert-text"><strong>Confirm With Rachele Before Friday</strong>Get her to flag which sponsors and board members are camera-comfortable. Don't cold-approach a sponsor without a warm intro first.</div>
+    </div>
+
+    <div class="section-label" style="margin-top:24px">Committee + Leadership — BTS Narrative</div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:14px">Interview window: <strong style="color:var(--cyan)">Friday 11:30 AM after Board Meeting</strong></p>
+
+    <div class="interview-grid">
+      <div class="interview-card committee">
+        <div class="ic-tier committee">Committee Chair</div>
+        <div class="ic-name">Glen Tupler</div>
+        <div class="ic-meta">Tournament Chair · Hosts the awards program</div>
+        <ul class="ic-questions">
+          <li>What does it actually take to pull this off year after year? Walk me through what most people never see.</li>
+          <li>41 years running — what does this tournament mean to the ECA community beyond the fishing?</li>
+          <li>What's the one moment from this weekend that makes all the logistics worth it?</li>
+          <li>If somebody's thinking about getting involved with ECA, what do you want them to know?</li>
+        </ul>
+        <div class="ic-when"><strong>When:</strong> Friday 11:30 AM, post-board meeting, near gazebo</div>
+      </div>
+
+      <div class="interview-card committee">
+        <div class="ic-tier committee">Co-Chair</div>
+        <div class="ic-name">Tom Brady</div>
+        <div class="ic-meta">Committee Co-Chair · Assists awards program</div>
+        <ul class="ic-questions">
+          <li>What's your role in making this event happen — what does your week look like leading up to tonight?</li>
+          <li>What do you want people who've never been to this tournament to understand about what it is?</li>
+          <li>What's the moment Saturday night that always hits you the hardest?</li>
+          <li>Why does ECA matter, beyond this one weekend?</li>
+        </ul>
+        <div class="ic-when"><strong>When:</strong> Friday 11:30 AM, after Glen</div>
+      </div>
+
+      <div class="interview-card committee">
+        <div class="ic-tier committee">ECA President</div>
+        <div class="ic-name">Shayna Baer Weisenfeld</div>
+        <div class="ic-meta">ECA President · Speaks at awards dinner</div>
+        <ul class="ic-questions">
+          <li>What does this fundraiser fund — what's the real impact on the industry and the community?</li>
+          <li>Why do companies keep coming back to this event year after year?</li>
+          <li>What does it mean to you personally, as president, to see all this come together?</li>
+          <li>What does the future of ECA look like, and how does this tournament fit into that?</li>
+        </ul>
+        <div class="ic-when"><strong>When:</strong> Friday 11:30 AM, after Tom</div>
+      </div>
+
+      <div class="interview-card committee">
+        <div class="ic-tier committee">Event Organizer</div>
+        <div class="ic-name">Rachele</div>
+        <div class="ic-meta">End-to-end operations</div>
+        <ul class="ic-questions">
+          <li>Take me behind the Mangrove room — what does organizing an event of this scale actually look like from the inside?</li>
+          <li>What's the thing attendees see Saturday night that took the most work to pull together?</li>
+          <li>What makes this event different from any other association fundraiser?</li>
+          <li>What's the moment you're most proud of when the weekend's all done?</li>
+        </ul>
+        <div class="ic-when"><strong>When:</strong> Thursday evening after Mangrove walkthrough OR Friday 11:30 AM</div>
+      </div>
+    </div>
+
+    <div class="section-label">Premier Sponsors — Recognition + Impact</div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:14px">Interview window: <strong style="color:var(--cyan)">Friday 5:30 PM Welcome Reception</strong> (backup: Sat 2–4 PM marina)</p>
+
+    <div class="interview-grid">
+      <div class="interview-card premier">
+        <div class="ic-tier premier">Premier Sponsor</div>
+        <div class="ic-name">Kelly Tractor</div>
+        <div class="ic-meta">Table 25 · Overseas Ballroom · 12 guests</div>
+        <ul class="ic-questions">
+          <li>How long has Kelly Tractor been part of this tournament, and what keeps you coming back as a premier sponsor?</li>
+          <li>What does supporting ECA mean to your business and your team?</li>
+          <li>What do you enjoy most about this event — fishing, the dinner, the people?</li>
+          <li>If you had to describe this tournament to someone who's never been, what would you say?</li>
+        </ul>
+        <div class="ic-when"><strong>When:</strong> Friday 5:30 PM at Welcome Reception</div>
+      </div>
+
+      <div class="interview-card premier">
+        <div class="ic-tier premier">Premier Sponsor</div>
+        <div class="ic-name">Ozinga / Zingo</div>
+        <div class="ic-meta">Table 11 · Overseas Ballroom · 6 guests</div>
+        <ul class="ic-questions">
+          <li>What's your relationship with the ECA community and why does this tournament matter to Ozinga?</li>
+          <li>You've got a big presence here — what's the value of being at events like this for your team?</li>
+          <li>What's your favorite memory from past tournaments?</li>
+          <li>What do you think ECA does for the industry that nobody else does?</li>
+        </ul>
+        <div class="ic-when"><strong>When:</strong> Friday 5:30 PM at Welcome Reception</div>
+      </div>
+    </div>
+
+    <div class="section-label">Centerpiece + Priority Sponsors</div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:14px">Interview window: <strong style="color:var(--cyan)">Friday 5:30 PM Welcome Reception</strong> (backup: Sat 2–4 PM marina)</p>
+
+    <div class="interview-grid">
+      <div class="interview-card centerpiece">
+        <div class="ic-tier centerpiece">Centerpiece Sponsor</div>
+        <div class="ic-name">Dobbs Equipment</div>
+        <div class="ic-meta">Table 16 · Overseas Ballroom · 8 guests</div>
+        <ul class="ic-questions">
+          <li>Tell me what this event means to Dobbs Equipment — why invest at this level?</li>
+          <li>What's your favorite thing about the ECA fishing tournament specifically?</li>
+          <li>How does an event like this help build relationships in the industry?</li>
+          <li>What would you tell another contractor considering getting involved with ECA?</li>
+        </ul>
+        <div class="ic-when"><strong>When:</strong> Friday 5:30 PM. Warm intro via Rachele or Glen first.</div>
+      </div>
+
+      <div class="interview-card centerpiece">
+        <div class="ic-tier centerpiece">Centerpiece Sponsor</div>
+        <div class="ic-name">Florida Coast Equipment</div>
+        <div class="ic-meta">Table 5 · Overseas Ballroom · 6 guests · Marina sponsor (Big Orange)</div>
+        <ul class="ic-questions">
+          <li>You've got the Big Orange presence at the marina — what does that partnership with ECA mean to Florida Coast?</li>
+          <li>Why do you keep showing up year after year?</li>
+          <li>What's the value of being seen at an event like this for your business?</li>
+          <li>What's your favorite moment from past tournaments?</li>
+        </ul>
+        <div class="ic-when"><strong>When:</strong> Saturday at the marina is natural — they're already there. Or Friday 5:30 PM.</div>
+      </div>
+
+      <div class="interview-card centerpiece">
+        <div class="ic-tier centerpiece">Key Target</div>
+        <div class="ic-name">JC Tellerro</div>
+        <div class="ic-meta">Specifically flagged by Rachele · Raffle context</div>
+        <ul class="ic-questions">
+          <li>Tell me about the raffle — what goes into putting together these prizes and what does it add to the night?</li>
+          <li>What brings you to this event every year?</li>
+          <li>What's the moment Saturday night that you most look forward to?</li>
+          <li>What does the ECA community mean to you?</li>
+        </ul>
+        <div class="ic-when"><strong>When:</strong> Rachele said to find and escort him. Ask her for location at dinner.</div>
+      </div>
+
+      <div class="interview-card centerpiece">
+        <div class="ic-tier centerpiece">Big Presence</div>
+        <div class="ic-name">Ryan Inc Southern</div>
+        <div class="ic-meta">Tables 3, 6 (Overseas) + 34 (Dolphin) · 3 tables</div>
+        <ul class="ic-questions">
+          <li>Three tables — that says something about your commitment here. What does this event mean to Ryan Inc?</li>
+          <li>What's the culture of this tournament for your team?</li>
+          <li>What's your favorite thing about coming back every year?</li>
+          <li>What keeps the team excited for this weekend?</li>
+        </ul>
+        <div class="ic-when"><strong>When:</strong> Friday reception or Saturday marina — large group, easy to find</div>
+      </div>
+
+      <div class="interview-card centerpiece">
+        <div class="ic-tier centerpiece">Priority</div>
+        <div class="ic-name">Central Civil Construction</div>
+        <div class="ic-meta">Table 19 · Overseas Ballroom · 10 guests</div>
+        <ul class="ic-questions">
+          <li>What's your history with ECA and with this tournament specifically?</li>
+          <li>What do events like this do for relationships in the industry?</li>
+          <li>What does ECA do for the contractor community that you appreciate most?</li>
+          <li>What's something most people don't realize about being part of ECA?</li>
+        </ul>
+        <div class="ic-when"><strong>When:</strong> Friday 5:30 PM Welcome Reception</div>
+      </div>
+    </div>
+
+    <div class="alert-box info" style="margin-top:8px">
+      <div class="alert-icon">💡</div>
+      <div class="alert-text"><strong>Interview Setup Reminders</strong>Keep it under 2 minutes per person. Lapel mic on each subject. Find a spot with clean background — resort exterior, dock, branding wall. Have water nearby. Tell them: "Just be conversational, no need to be perfect." Roll a few seconds before asking the first question.</div>
+    </div>
+  </div>
+
+  <!-- ============================================================ PREFLIGHT TAB -->
+  <div class="tab-panel" id="tab-preflight">
+    <div class="section-label">Pre-Flight Checklist — Before Leaving Miami</div>
+
+    <div class="section-label" style="margin-top:0">Confirm With Rachele</div>
+    <div class="checklist">
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">Sponsor hierarchy confirmed — premier vs centerpiece vs general in writing</div><div class="check-cat">Coordination</div></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">Table numbers confirmed for Kelly Tractor, Ozinga, Dobbs Equipment, Florida Coast</div><div class="check-cat">Coordination</div></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">Camera-comfortable sponsor reps flagged by Rachele before Friday reception</div><div class="check-cat">Interviews</div></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">Rachele agrees to wave sponsors over at Friday 5:30 PM reception</div><div class="check-cat">Interviews</div></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">Angelo (AV) intro confirmed — he knows you need a direct audio feed Saturday</div><div class="check-cat">Audio</div></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">On-site point of contact confirmed for when schedule shifts in real time</div><div class="check-cat">Coordination</div></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">JC Tellerro — someone will bring him to you at dinner</div><div class="check-cat">Interviews</div></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">Mangrove room access confirmed for Thursday evening walkthrough</div><div class="check-cat">Access</div></div>
+      </div>
+    </div>
+
+    <div class="section-label">Gear + Pre-Production</div>
+    <div class="checklist">
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">Pre-event slideshow video delivered to ECA — link + hard drive</div><div class="check-cat">Deliverable</div></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">Sony FX3 + batteries fully charged · backup batteries packed</div><div class="check-cat">Gear</div></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">DJI Mavic 4 Pro charged · spare batteries · ND filters</div><div class="check-cat">Drone</div></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">Lapel mic + shotgun mic + audio recorder · all tested</div><div class="check-cat">Audio</div></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">Gimbal calibrated and balanced</div><div class="check-cat">Gear</div></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">Portable LED light + diffuser packed</div><div class="check-cat">Gear</div></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">Cards formatted · enough capacity for 3 days of 4K coverage</div><div class="check-cat">Gear</div></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">Low-light lens ready for 5:30 AM marina + Saturday awards</div><div class="check-cat">Gear</div></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">Backup audio recorder packed (Angelo feed failsafe)</div><div class="check-cat">Audio</div></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">Seating chart + sponsor table cheat sheet saved to phone</div><div class="check-cat">Reference</div></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">This call sheet bookmarked on phone for on-site reference</div><div class="check-cat">Reference</div></div>
+      </div>
+    </div>
+
+    <div class="section-label">Hotel + Access</div>
+    <div class="checklist">
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">Ground floor room requested under ECA reservation</div><div class="check-cat">Logistics</div></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">ECA parking waiver process confirmed before arrival</div><div class="check-cat">Logistics</div></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">Plan to drop gear before parking — minimize carry distance</div><div class="check-cat">Logistics</div></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">ECA wristband process confirmed at check-in</div><div class="check-cat">Access</div></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">Golf cart availability confirmed for gear transport to marina Saturday</div><div class="check-cat">Logistics</div></div>
+      </div>
+    </div>
+
+    <div class="section-label">Post-Event</div>
+    <div class="checklist">
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">After Movie delivered within 72 hours via Frame.io</div><div class="check-cat">Deliverable</div></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">BTS video delivered within 5 business days</div><div class="check-cat">Deliverable</div></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">Awards Dinner video delivered within 5 business days</div><div class="check-cat">Deliverable</div></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-label">Final balance invoice sent upon delivery</div><div class="check-cat">Business</div></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // ─────────────────────────────────────────────
+  // SUPABASE CONFIG — replace these two values
+  // ─────────────────────────────────────────────
+  const SUPABASE_URL = 'https://wfcicxcclzhdjsdqhwrc.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndmY2ljeGNjbHpoZGpzZHFod3JjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg2MzY4MjAsImV4cCI6MjA5NDIxMjgyMH0.hSZSH_HgWiUXfd_3B1kXH9HXGELh62dU1iuGZi-2NMY';
+
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  // ─────────────────────────────────────────────
+  // STATUS INDICATOR
+  // ─────────────────────────────────────────────
+  function setStatus(msg, color) {
+    const el = document.getElementById('sync-status');
+    if (!el) return;
+    el.textContent = msg;
+    el.style.color = color || 'var(--muted)';
+  }
+
+  // ─────────────────────────────────────────────
+  // TAB SWITCHING
+  // ─────────────────────────────────────────────
+  function switchTab(e, id) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    e.currentTarget.classList.add('active');
+  }
+
+  // ─────────────────────────────────────────────
+  // GENERATE A STABLE ID FOR EACH CHECK ITEM
+  // Based on its text content — doesn't rely on DOM order
+  // ─────────────────────────────────────────────
+  function getCheckId(item) {
+    const label = item.querySelector('.check-label');
+    const text = label ? label.textContent.trim() : '';
+    // Simple hash from text
+    let hash = 0;
+    for (let i = 0; i < text.length; i++) {
+      hash = ((hash << 5) - hash) + text.charCodeAt(i);
+      hash |= 0;
+    }
+    return 'check_' + Math.abs(hash);
+  }
+
+  // ─────────────────────────────────────────────
+  // LOAD ALL SAVED STATES FROM SUPABASE ON PAGE LOAD
+  // ─────────────────────────────────────────────
+  async function loadChecklistState() {
+    setStatus('Syncing...', 'var(--amber)');
+    try {
+      const { data, error } = await sb
+        .from('checklist')
+        .select('id, checked');
+
+      if (error) throw error;
+
+      // Build a lookup map
+      const saved = {};
+      (data || []).forEach(row => { saved[row.id] = row.checked; });
+
+      // Apply to all check items
+      document.querySelectorAll('.check-item').forEach(item => {
+        const id = getCheckId(item);
+        if (saved[id] === true) {
+          item.classList.add('done');
+        } else {
+          item.classList.remove('done');
+        }
+      });
+
+      setStatus('Synced ✓', 'var(--cyan)');
+      setTimeout(() => setStatus(''), 2000);
+    } catch (err) {
+      console.error('Load error:', err);
+      setStatus('Offline — changes won\'t save', 'var(--red)');
+    }
+  }
+
+  // ─────────────────────────────────────────────
+  // TOGGLE A CHECKBOX AND SAVE TO SUPABASE
+  // ─────────────────────────────────────────────
+  async function toggleCheck(item) {
+    item.classList.toggle('done');
+    const isDone = item.classList.contains('done');
+    const id = getCheckId(item);
+
+    setStatus('Saving...', 'var(--amber)');
+    try {
+      const { error } = await sb
+        .from('checklist')
+        .upsert({ id: id, checked: isDone }, { onConflict: 'id' });
+
+      if (error) throw error;
+      setStatus('Saved ✓', 'var(--cyan)');
+      setTimeout(() => setStatus(''), 1500);
+    } catch (err) {
+      console.error('Save error:', err);
+      // Roll back the visual toggle if save failed
+      item.classList.toggle('done');
+      setStatus('Save failed — retry', 'var(--red)');
+    }
+  }
+
+  // ─────────────────────────────────────────────
+  // INIT
+  // ─────────────────────────────────────────────
+  document.addEventListener('DOMContentLoaded', loadChecklistState);
+</script>
+</body>
+</html>
